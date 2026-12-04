@@ -11,44 +11,115 @@ import Footer from './components/Footer';
 
 const Home = () => {
   return (
-    <section className="min-h-screen flex items-center pt-16">
-      <div className="max-w-6xl mx-auto px-6 w-full">
-        <div className="max-w-3xl">
-          <p className="text-orange-500 font-medium mb-4">Hey, I’m</p>
-          
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-            Destiny Obinna<br />
-            Ukachukwu
-          </h1>
+    <div className="pt-16">
+      {/* Hero Section */}
+      <section className="min-h-[85vh] flex items-center">
+        <div className="max-w-6xl mx-auto px-6 w-full">
+          <div className="max-w-3xl">
+            <p className="text-orange-500 font-medium mb-4">Hey, I’m</p>
 
-          <p className="mt-4 text-xl text-zinc-400">
-            Frontend Developer · Technical Support Specialist · Creator
-          </p>
+            <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+              Destiny Obinna<br />
+              Ukachukwu
+            </h1>
 
-          <p className="mt-6 text-zinc-400 text-lg max-w-2xl leading-relaxed">
-            Frontend Developer & Technical Support Specialist passionate about building clean user experiences and solving real technical problems.
-          </p>
+            <p className="mt-4 text-xl text-zinc-400">
+              Frontend Developer · Technical Support Specialist · Creator
+            </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="/projects"
-              className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-lg transition-colors"
-            >
-              View My Work
-            </a>
-            <a
-              href="/contact"
-              className="px-6 py-3 border border-zinc-700 hover:border-zinc-500 text-white font-medium rounded-lg transition-colors"
-            >
-              Contact Me
-            </a>
+            <p className="mt-6 text-zinc-400 text-lg max-w-2xl leading-relaxed">
+              I build clean, user-focused interfaces and solve real technical problems.
+              Currently working on frontend development and running DrexHub.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                to="/projects"
+                className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-lg transition-colors"
+              >
+                View My Work
+              </Link>
+              <Link
+                to="/contact"
+                className="px-6 py-3 border border-zinc-700 hover:border-zinc-500 text-white font-medium rounded-lg transition-colors"
+              >
+                Contact Me
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Featured Projects Preview */}
+      <section className="py-24 border-t border-zinc-900">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex items-end justify-between mb-12">
+            <div>
+              <h2 className="text-3xl font-bold">Featured Projects</h2>
+              <p className="text-zinc-400 mt-2">Some of the work I’ve been building</p>
+            </div>
+            <Link
+              to="/projects"
+              className="text-orange-500 hover:text-orange-400 text-sm font-medium hidden sm:block"
+            >
+              View all →
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {projects.slice(0, 3).map((project) => (
+              <Link
+                key={project.id}
+                to="/projects"
+                className="group border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition-all"
+              >
+                <h3 className="text-xl font-semibold group-hover:text-orange-500 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-zinc-400 mt-3 text-sm leading-relaxed line-clamp-3">
+                  {project.shortDescription}
+                </p>
+                <div className="flex flex-wrap gap-2 mt-5">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-500"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Snapshot */}
+      <section className="py-24 border-t border-zinc-900">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-3xl font-bold mb-4">What I Work With</h2>
+          <p className="text-zinc-400 mb-12 max-w-2xl">
+            A mix of frontend development, design tools, and technical support skills.
+          </p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {skills.map((group) => (
+              <div key={group.category} className="border border-zinc-800 rounded-xl p-6">
+                <h3 className="font-medium mb-4 text-orange-500">{group.category}</h3>
+                <ul className="space-y-2 text-zinc-400 text-sm">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
-
 
 const About = () => {
   return (
@@ -139,68 +210,111 @@ const About = () => {
   );
 };
 
+import { useState } from 'react';
 
 const Projects = () => {
+  const [activeProject, setActiveProject] = useState<string | null>(null);
+
+  const toggleProject = (id: string) => {
+    setActiveProject(activeProject === id ? null : id);
+  };
+
   return (
     <div className="pt-28 pb-20 px-6">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Projects</h1>
         <p className="text-zinc-400 text-lg mb-16 max-w-2xl">
-          A selection of projects I’ve worked on, from business websites to social platforms.
+          A selection of projects I’ve worked on. Click “View Details” to expand and see a live preview.
         </p>
 
-        <div className="space-y-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="group border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition-colors"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-2xl font-semibold group-hover:text-orange-500 transition-colors">
-                    {project.title}
-                  </h2>
-                  <p className="text-zinc-400 mt-2 max-w-2xl">
-                    {project.shortDescription}
-                  </p>
+        <div className="space-y-6">
+          {projects.map((project) => {
+            const isOpen = activeProject === project.id;
 
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+            return (
+              <div
+                key={project.id}
+                className={`border rounded-xl overflow-hidden transition-all duration-300 ${
+                  isOpen ? "border-orange-500/50" : "border-zinc-800 hover:border-zinc-600"
+                }`}
+              >
+                {/* Card Header */}
+                <div className="p-6">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                      <h2 className="text-2xl font-semibold">{project.title}</h2>
+                      <p className="text-zinc-400 mt-2 max-w-2xl">
+                        {project.shortDescription}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-xs px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => toggleProject(project.id)}
+                      className="px-5 py-2.5 text-sm border border-zinc-700 hover:border-orange-500 hover:text-orange-500 rounded-lg transition-colors whitespace-nowrap"
+                    >
+                      {isOpen ? "Close" : "View Details"}
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="px-5 py-2.5 text-sm border border-zinc-700 hover:border-orange-500 hover:text-orange-500 rounded-lg transition-colors"
-                  >
-                    View Details
-                  </Link>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-2.5 text-sm bg-orange-500 hover:bg-orange-600 text-white rounded-lg transition-colors"
-                  >
-                    Live Site
-                  </a>
-                </div>
+                {/* Expanded Content */}
+                {isOpen && (
+                  <div className="border-t border-zinc-800 px-6 pb-6">
+                    <div className="pt-6 grid lg:grid-cols-2 gap-8">
+                      {/* Description */}
+                      <div>
+                        <h3 className="font-medium mb-3 text-orange-500">About the project</h3>
+                        <p className="text-zinc-400 leading-relaxed mb-6">
+                          {project.description}
+                        </p>
+
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors"
+                        >
+                          Visit Live Site 
+                        </a>
+                      </div>
+
+                      {/* Live Preview */}
+                      <div>
+                        <h3 className="font-medium mb-3 text-orange-500">Live Preview</h3>
+                        <div className="aspect-video bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                          <iframe
+                            src={project.liveUrl}
+                            title={project.title}
+                            className="w-full h-full"
+                            loading="lazy"
+                          />
+                        </div>
+                        <p className="text-xs text-zinc-500 mt-2">
+                          Note: Some websites may block being embedded.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
   );
 };
-
 const Contact = () => {
   return (
     <div className="pt-28 pb-20 px-6">
